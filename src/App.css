@@ -519,3 +519,70 @@ button {
     padding: 15px;
   }
 }
+
+
+
+.tool-card {
+  background: #fffefa;
+  border: 1px solid #ebe7da;
+  border-radius: 19px;
+  padding: 24px;
+  margin-bottom: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.tool-card label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #53665e;
+  margin-top: 5px;
+}
+
+.tool-card input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #d9d3c3;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #173d35;
+  font: inherit;
+  outline: none;
+}
+
+.tool-card input:focus {
+  border-color: #173d35;
+  box-shadow: 0 0 0 3px rgba(23, 61, 53, 0.08);
+}
+
+.medicine-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.share-card {
+  margin-top: 14px;
+}
+
+.family-whatsapp {
+  display: inline-block;
+  width: fit-content;
+  color: #173d35;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: underline;
+  margin-top: 5px;
+}
+
+@media (max-width: 650px) {
+  .tool-card {
+    padding: 18px;
+  }
+
+  .medicine-item {
+    align-items: flex-start;
+  }
+}
