@@ -586,3 +586,184 @@ button {
     align-items: flex-start;
   }
 }
+
+
+/* ===== Baithak Feature Popup UI ===== */
+
+.feature-card {
+  width: 100%;
+  min-height: 155px;
+  text-align: left;
+  color: #173d35;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid #ebe7da;
+  box-shadow: 0 5px 18px rgba(23, 61, 53, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::after {
+  content: "↗";
+  position: absolute;
+  right: 18px;
+  top: 17px;
+  font-size: 18px;
+  color: #8b978d;
+}
+
+.feature-card:focus-visible {
+  outline: 3px solid #9ab6a3;
+  outline-offset: 3px;
+}
+
+.feature-card:hover {
+  border-color: #b8c9b9;
+  box-shadow: 0 12px 28px rgba(23, 61, 53, 0.09);
+}
+
+.feature-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: #f1eee3;
+  font-size: 27px;
+  margin-bottom: 17px;
+}
+
+.feature-card p {
+  padding-right: 12px;
+}
+
+/* Popup overlay */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(13, 34, 29, 0.48);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: popupFade 0.2s ease;
+}
+
+.popup-box {
+  width: 100%;
+  max-width: 590px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #fffefa;
+  border: 1px solid #ebe7da;
+  border-radius: 25px;
+  padding: 27px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.2);
+  animation: popupOpen 0.25s ease;
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.popup-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.popup-title h2 {
+  font-size: 21px;
+}
+
+.popup-title span {
+  font-size: 27px;
+}
+
+.popup-close {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f1eee3;
+  color: #173d35;
+  font-size: 23px;
+}
+
+.popup-close:hover {
+  background: #e9dfc2;
+}
+
+.popup-content {
+  display: grid;
+  gap: 15px;
+}
+
+.popup-content .tool-card {
+  margin: 0;
+  padding: 20px;
+}
+
+.popup-content .memory-list {
+  max-height: 48vh;
+  overflow-y: auto;
+}
+
+.popup-content .empty-diary {
+  padding: 25px 15px;
+}
+
+@keyframes popupFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popupOpen {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 650px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .feature-card {
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 17px;
+  }
+
+  .feature-icon {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .popup-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .popup-box {
+    max-height: 88vh;
+    border-radius: 25px 25px 15px 15px;
+    padding: 22px 17px;
+  }
+}
